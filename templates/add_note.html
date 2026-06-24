@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2>Add Note</h2>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="title"
+            class="form-control mb-3"
+            placeholder="Title"
+            required
+        >
+
+        <textarea
+            name="content"
+            rows="6"
+            class="form-control mb-3"
+            placeholder="Write Note Here..."
+            required
+        ></textarea>
+
+        <button class="btn btn-success">
+            Save Note
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

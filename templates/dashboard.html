@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Notes Management{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1>My Notes</h1>
+    <a href="/addnote" class="btn btn-success">+ Add New Note</a>
+</div>
+
+{% if notes %}
+    <div class="row">
+        {% for note in notes %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ note[1] }}</h5>
+                        <p class="card-text text-muted" style="min-height: 100px; max-height: 150px; overflow-y: auto;">
+                            {{ note[2][:150] }}{% if note[2]|length > 150 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-light d-flex gap-2">
+                        <a href="/edit/{{ note[0] }}" class="btn btn-sm btn-primary">Edit</a>
+                        <a href="/delete/{{ note[0] }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <h5>No notes yet!</h5>
+        <p>Start by <a href="/addnote" class="alert-link">creating a new note</a></p>
+    </div>
+{% endif %}
+
+{% endblock %}
